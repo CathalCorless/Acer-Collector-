@@ -1,14 +1,18 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { LocationPicker } from "@/components/LocationPicker";
 import { SignupForm } from "@/components/SignupForm";
 import { Button, Card, PageHeader } from "@/components/ui";
 import { exportBackup, importBackup } from "@/lib/backup";
 import { today } from "@/lib/dates";
 import { setHemisphere, useHemisphere, useStore } from "@/lib/hooks";
+import { savePlace, setUnits, usePlace, useUnits } from "@/lib/weather";
 
 export default function SettingsPage() {
   const hemisphere = useHemisphere();
+  const place = usePlace();
+  const units = useUnits();
   const { items: trees } = useStore("trees");
   const { items: photos } = useStore("photos");
   const fileRef = useRef<HTMLInputElement>(null);
@@ -41,8 +45,29 @@ export default function SettingsPage() {
       <PageHeader title="Settings" />
 
       <Card>
+        <h2 className="font-serif text-xl">Weather location</h2>
+        {place && place !== "loading" ? (
+          <p className="mt-1 mb-3 text-sm">
+            Currently <span className="font-medium">{place.name}</span>.{" "}
+            <button className="text-maple hover:underline" onClick={() => savePlace(null)}>Remove</button>
+          </p>
+        ) : (
+          <p className="mt-1 mb-3 text-sm text-muted">Not set. Set it to get a forecast and advice for each tree.</p>
+        )}
+        <LocationPicker />
+      </Card>
+
+      <Card>
+        <h2 className="font-serif text-xl">Units</h2>
+        <div className="mt-3 flex gap-2">
+          <Button variant={units === "metric" ? "primary" : "secondary"} onClick={() => setUnits("metric")}>°C, mm, km/h</Button>
+          <Button variant={units === "imperial" ? "primary" : "secondary"} onClick={() => setUnits("imperial")}>°F, in, mph</Button>
+        </div>
+      </Card>
+
+      <Card>
         <h2 className="font-serif text-xl">Hemisphere</h2>
-        <p className="mt-1 text-sm text-muted">Used to work out the current season and to auto-tag photos.</p>
+        <p className="mt-1 text-sm text-muted">Used to work out the current season and to auto-tag photos. It&rsquo;s set automatically when you choose a weather location.</p>
         <div className="mt-3 flex gap-2">
           {(["north", "south"] as const).map((h) => (
             <Button key={h} variant={hemisphere === h ? "primary" : "secondary"} onClick={() => setHemisphere(h)}>

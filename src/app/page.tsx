@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PhotoImg } from "@/components/PhotoImg";
 import { ReminderList, treeLabel } from "@/components/ReminderList";
 import { SignupForm } from "@/components/SignupForm";
+import { WeatherWidget } from "@/components/WeatherWidget";
 import { Card, Empty, Loading, PageHeader } from "@/components/ui";
 import { SEASONAL_TIPS } from "@/lib/care";
 import { daysUntil, seasonFor, today } from "@/lib/dates";
@@ -45,6 +46,8 @@ export default function Dashboard() {
           </Link>
         ))}
       </div>
+
+      <WeatherWidget />
 
       {trees.length === 0 && (
         <Empty title="Start your collection">

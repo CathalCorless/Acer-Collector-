@@ -10,6 +10,7 @@ repeating reminders, track a wishlist, and build a photo record of each tree thr
 - **Care log and reminders**: log watering, feeding, pruning, repotting, grafting and more. Set reminders that repeat every N days, for one tree or the whole collection. Marking a reminder done logs it and schedules the next one. Includes a seasonal guide.
 - **Wishlist**: cultivars you're hunting for, with priority, target price and where to find them. "Got it!" moves a wishlist item into your collection.
 - **Seasonal gallery**: photos tagged spring, summer, autumn or winter (detected from the date and your hemisphere). Each tree's page shows its year at a glance, and a full-screen viewer lets you browse them.
+- **Weather and tree advice**: users set their town (or use their device location) to get a 7-day forecast from [Open-Meteo](https://open-meteo.com). The app gives advice for each tree for the next 3 days, based on how it's grown and how sun-sensitive its cultivar is: frost on new leaves, frozen pots and bonsai, heat and sun scorch, dry spells, heavy rain and strong wind. Open-Meteo's free API is for non-commercial use; switch to a paid Open-Meteo plan if the app starts earning money.
 - **Backup and restore**: export everything, photos included, to one JSON file, and import it on another device.
 
 ## Where data lives
@@ -33,6 +34,8 @@ src/
     cultivars.ts  cultivar reference data
     care.ts       care task types and seasonal tips
     backup.ts     export / import
+    weather.ts    Open-Meteo forecast, place search, units
+    advice.ts     weather → care advice rules for each tree
 ```
 
 ## Develop

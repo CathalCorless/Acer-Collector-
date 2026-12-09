@@ -10,6 +10,7 @@ import { PhotoImg } from "@/components/PhotoImg";
 import { PhotoUploader } from "@/components/PhotoUploader";
 import { ReminderList } from "@/components/ReminderList";
 import { TreeForm } from "@/components/TreeForm";
+import { TreeWeatherAdvice } from "@/components/WeatherWidget";
 import { Badge, Button, Card, Empty, Loading } from "@/components/ui";
 import { findCultivar, SIZE_GUIDE } from "@/lib/cultivars";
 import { formatDate, SEASONS } from "@/lib/dates";
@@ -126,6 +127,8 @@ export function TreeDetail() {
           </div>
         </Card>
       )}
+
+      <TreeWeatherAdvice tree={tree} />
 
       {/* Seasonal gallery */}
       <Card>

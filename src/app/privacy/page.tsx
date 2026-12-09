@@ -18,6 +18,16 @@ export default function PrivacyPage() {
       </section>
 
       <section>
+        <h2 className="mb-1 font-serif text-lg">Weather (optional)</h2>
+        <p>
+          If you set a weather location, it is saved on your device. To fetch your forecast, its coordinates (or the
+          town name you search for) are sent to{" "}
+          <a href="https://open-meteo.com" className="text-maple underline" target="_blank" rel="noreferrer">Open-Meteo</a>,
+          a weather service. We don&rsquo;t receive or store your location.
+        </p>
+      </section>
+
+      <section>
         <h2 className="mb-1 font-serif text-lg">Email list (optional)</h2>
         <p>
           If you choose to join the email list, your email address is sent to the email-list service we use to store it
