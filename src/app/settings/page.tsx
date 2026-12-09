@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { SignupForm } from "@/components/SignupForm";
 import { Button, Card, PageHeader } from "@/components/ui";
 import { exportBackup, importBackup } from "@/lib/backup";
 import { today } from "@/lib/dates";
@@ -74,6 +75,8 @@ export default function SettingsPage() {
         </div>
         {status && <p className="mt-3 text-sm text-ink">{status}</p>}
       </Card>
+
+      <SignupForm />
     </div>
   );
 }

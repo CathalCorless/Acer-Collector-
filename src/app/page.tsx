@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { PhotoImg } from "@/components/PhotoImg";
 import { ReminderList, treeLabel } from "@/components/ReminderList";
+import { SignupForm } from "@/components/SignupForm";
 import { Card, Empty, Loading, PageHeader } from "@/components/ui";
 import { SEASONAL_TIPS } from "@/lib/care";
 import { daysUntil, seasonFor, today } from "@/lib/dates";
@@ -97,6 +98,8 @@ export default function Dashboard() {
           </div>
         </section>
       )}
+
+      <SignupForm dismissible />
     </div>
   );
 }

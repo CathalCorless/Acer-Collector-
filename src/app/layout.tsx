@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Fraunces } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import "./globals.css";
@@ -18,7 +19,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
         <footer className="border-t border-line py-6 text-center text-xs text-muted">
-          Your collection is stored only in this browser. Back it up from Settings.
+          Your collection is stored only in this browser. Back it up from Settings. ·{" "}
+          <Link href="/privacy/" className="hover:text-ink hover:underline">Privacy</Link>
         </footer>
       </body>
     </html>
