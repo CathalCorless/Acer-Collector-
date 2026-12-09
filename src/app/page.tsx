@@ -1,69 +1,102 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { PhotoImg } from "@/components/PhotoImg";
+import { ReminderList, treeLabel } from "@/components/ReminderList";
+import { Card, Empty, Loading, PageHeader } from "@/components/ui";
+import { SEASONAL_TIPS } from "@/lib/care";
+import { daysUntil, seasonFor, today } from "@/lib/dates";
+import { useHemisphere, useStore } from "@/lib/hooks";
+
+export default function Dashboard() {
+  const { items: trees, loading } = useStore("trees");
+  const { items: photos } = useStore("photos");
+  const { items: reminders } = useStore("reminders");
+  const { items: wishlist } = useStore("wishlist");
+  const hemisphere = useHemisphere();
+  const season = seasonFor(today(), hemisphere);
+
+  if (loading) return <Loading />;
+
+  const due = reminders.filter((r) => daysUntil(r.nextDue) <= 7);
+  const cultivars = new Set(trees.map((t) => t.cultivar.toLowerCase())).size;
+  const photoById = new Map(photos.map((p) => [p.id, p]));
+  const recent = [...trees].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 4);
+
+  const stats = [
+    { label: "Trees", value: trees.length, href: "/collection/" },
+    { label: "Cultivars", value: cultivars, href: "/collection/" },
+    { label: "Photos", value: photos.length, href: "/gallery/" },
+    { label: "On wishlist", value: wishlist.length, href: "/wishlist/" },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="space-y-8">
+      <PageHeader title="Your maples" subtitle={`It's ${season.toLowerCase()} in the ${hemisphere}ern hemisphere.`} />
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {stats.map((s) => (
+          <Link key={s.label} href={s.href}>
+            <Card className="transition hover:border-maple/40">
+              <p className="text-3xl font-semibold text-ink">{s.value}</p>
+              <p className="text-sm text-muted">{s.label}</p>
+            </Card>
+          </Link>
+        ))}
+      </div>
+
+      {trees.length === 0 && (
+        <Empty title="Start your collection">
+          <Link href="/collection/" className="font-medium text-maple hover:underline">Add your first tree</Link>, or browse the{" "}
+          <Link href="/cultivars/" className="font-medium text-maple hover:underline">cultivar library</Link> for ideas.
+        </Empty>
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-5">
+        <Card className="lg:col-span-3">
+          <div className="mb-2 flex items-center justify-between">
+            <h2 className="font-serif text-xl">Care due this week</h2>
+            <Link href="/care/" className="text-sm text-maple hover:underline">All care →</Link>
+          </div>
+          {due.length ? (
+            <ReminderList reminders={due} trees={trees} />
+          ) : (
+            <p className="py-6 text-sm text-muted">
+              Nothing due. Set up reminders on the <Link href="/care/" className="text-maple hover:underline">Care</Link> page.
+            </p>
+          )}
+        </Card>
+
+        <Card className="lg:col-span-2">
+          <h2 className="mb-3 font-serif text-xl">{season} checklist</h2>
+          <ul className="space-y-2 text-sm text-ink">
+            {SEASONAL_TIPS[season].map((tip) => (
+              <li key={tip} className="flex gap-2">
+                <span className="text-maple">•</span>
+                <span>{tip}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-muted">General guidance. Adjust it for your own climate.</p>
+        </Card>
+      </div>
+
+      {recent.length > 0 && (
+        <section>
+          <h2 className="mb-3 font-serif text-xl">Recently added</h2>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {recent.map((t) => (
+              <Link key={t.id} href={`/tree/?id=${t.id}`} className="group overflow-hidden rounded-xl border border-line bg-card">
+                <PhotoImg blob={t.coverPhotoId ? photoById.get(t.coverPhotoId)?.blob : undefined} alt={t.cultivar} className="aspect-square w-full" />
+                <div className="p-3">
+                  <p className="truncate text-sm font-medium group-hover:text-maple">{treeLabel(t)}</p>
+                  <p className="truncate text-xs italic text-muted">{t.species}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
