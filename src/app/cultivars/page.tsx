@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Badge, Button, Card, inputClass, PageHeader } from "@/components/ui";
 import { CULTIVARS, GROUPS, SIZE_GUIDE, type Cultivar, type Group, type Habit, type Size } from "@/lib/cultivars";
@@ -39,6 +40,11 @@ export default function CultivarsPage() {
       <PageHeader
         title="Cultivar library"
         subtitle={`${CULTIVARS.length} popular cultivars. Search by name or by colour, e.g. "coral", "variegated" or "scarlet".`}
+        action={
+          <Link href="/identify/" className="inline-flex items-center gap-1.5 rounded-lg bg-maple px-3.5 py-2 text-sm font-medium text-white hover:bg-maple-dark">
+            🔍 Identify an acer
+          </Link>
+        }
       />
       <div className="mb-5 flex flex-wrap gap-2">
         <input className={`${inputClass} max-w-xs`} placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} />

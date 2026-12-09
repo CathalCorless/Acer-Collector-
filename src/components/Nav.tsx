@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/", label: "Dashboard" },
   { href: "/collection/", label: "Collection" },
   { href: "/cultivars/", label: "Cultivars" },
+  { href: "/identify/", label: "Identify" },
   { href: "/care/", label: "Care" },
   { href: "/wishlist/", label: "Wishlist" },
   { href: "/gallery/", label: "Gallery" },
