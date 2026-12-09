@@ -41,7 +41,8 @@ export default function PrivacyPage() {
         <h2 className="mb-1 font-serif text-lg">Hosting</h2>
         <p>
           Like any website, our hosting provider may keep standard technical logs (such as IP addresses) to run and
-          protect the service.
+          protect the service. We use Vercel Web Analytics to count page views. It uses no cookies, doesn&rsquo;t
+          identify you, and only tells us things like how many people visited and which pages they used.
         </p>
       </section>
     </div>

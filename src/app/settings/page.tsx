@@ -5,6 +5,7 @@ import { LocationPicker } from "@/components/LocationPicker";
 import { SignupForm } from "@/components/SignupForm";
 import { Button, Card, PageHeader } from "@/components/ui";
 import { exportBackup, importBackup } from "@/lib/backup";
+import { FEEDBACK_URL } from "@/lib/config";
 import { today } from "@/lib/dates";
 import { setHemisphere, useHemisphere, useStore } from "@/lib/hooks";
 import { savePlace, setUnits, usePlace, useUnits } from "@/lib/weather";
@@ -100,6 +101,18 @@ export default function SettingsPage() {
         </div>
         {status && <p className="mt-3 text-sm text-ink">{status}</p>}
       </Card>
+
+      {FEEDBACK_URL && (
+        <Card>
+          <h2 className="font-serif text-xl">Feedback</h2>
+          <p className="mt-1 text-sm text-muted">
+            Found a bug, missing a cultivar, or have an idea? I&rsquo;d love to hear it.
+          </p>
+          <a href={FEEDBACK_URL} target="_blank" rel="noreferrer" className="mt-3 inline-flex rounded-lg bg-maple px-3.5 py-2 text-sm font-medium text-white hover:bg-maple-dark">
+            💬 Send feedback
+          </a>
+        </Card>
+      )}
 
       <SignupForm />
     </div>

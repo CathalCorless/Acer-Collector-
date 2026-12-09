@@ -13,3 +13,8 @@ export const SIGNUP = {
   url: process.env.NEXT_PUBLIC_SIGNUP_URL ?? "https://app.kit.com/forms/10309334/subscriptions",
   field: process.env.NEXT_PUBLIC_SIGNUP_FIELD ?? "email_address",
 };
+
+// Where the "Send feedback" link goes: a mailto: address
+// (e.g. "mailto:you@example.com?subject=Acer%20Collector%20feedback")
+// or a form link (Tally, Google Forms…). Hidden while empty.
+export const FEEDBACK_URL = process.env.NEXT_PUBLIC_FEEDBACK_URL ?? "";
