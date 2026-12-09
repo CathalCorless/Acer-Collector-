@@ -94,7 +94,7 @@ export default function Dashboard() {
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {recent.map((t) => (
               <Link key={t.id} href={`/tree/?id=${t.id}`} className="group overflow-hidden rounded-xl border border-line bg-card">
-                <PhotoImg blob={t.coverPhotoId ? photoById.get(t.coverPhotoId)?.blob : undefined} alt={t.cultivar} className="aspect-square w-full" />
+                <PhotoImg blob={(t.coverPhotoId ? photoById.get(t.coverPhotoId) : undefined)?.blob ?? photos.find((p) => p.treeId === t.id)?.blob} alt={t.cultivar} className="aspect-square w-full" />
                 <div className="p-3">
                   <p className="truncate text-sm font-medium group-hover:text-maple">{treeLabel(t)}</p>
                   <p className="truncate text-xs italic text-muted">{t.species}</p>

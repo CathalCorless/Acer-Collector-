@@ -19,6 +19,11 @@ export default function CollectionPage() {
   const [sort, setSort] = useState<Sort>("name");
 
   const photoById = useMemo(() => new Map(photos.map((p) => [p.id, p])), [photos]);
+  const firstPhoto = useMemo(() => {
+    const m = new Map<string, (typeof photos)[number]>();
+    for (const p of photos) if (!m.has(p.treeId)) m.set(p.treeId, p);
+    return m;
+  }, [photos]);
   const photoCount = useMemo(() => {
     const m = new Map<string, number>();
     for (const p of photos) m.set(p.treeId, (m.get(p.treeId) ?? 0) + 1);
@@ -84,7 +89,7 @@ export default function CollectionPage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((t) => (
             <Link key={t.id} href={`/tree/?id=${t.id}`} className="group flex overflow-hidden rounded-xl border border-line bg-card transition hover:border-maple/40">
-              <PhotoImg blob={t.coverPhotoId ? photoById.get(t.coverPhotoId)?.blob : undefined} alt={t.cultivar} className="h-28 w-28 shrink-0" />
+              <PhotoImg blob={(t.coverPhotoId ? photoById.get(t.coverPhotoId) : undefined)?.blob ?? firstPhoto.get(t.id)?.blob} alt={t.cultivar} className="h-28 w-28 shrink-0" />
               <div className="min-w-0 flex-1 p-3">
                 <p className="truncate font-medium group-hover:text-maple">
                   &lsquo;{t.cultivar}&rsquo;{t.nickname && <span className="text-muted"> · {t.nickname}</span>}

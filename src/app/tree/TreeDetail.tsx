@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { CareEventForm, ReminderForm } from "@/components/CareForms";
 import { CareHistory } from "@/components/CareHistory";
+import { CoverPicker } from "@/components/CoverPicker";
 import { Lightbox } from "@/components/Lightbox";
 import { PhotoImg } from "@/components/PhotoImg";
 import { PhotoUploader } from "@/components/PhotoUploader";
@@ -29,6 +30,7 @@ export function TreeDetail() {
   const [editing, setEditing] = useState(false);
   const [panel, setPanel] = useState<"" | "photo" | "care" | "reminder">("");
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const [pickingCover, setPickingCover] = useState(false);
 
   const photos = useMemo(
     () =>
@@ -54,7 +56,10 @@ export function TreeDetail() {
   const deletePhoto = async (p: Photo) => {
     if (!confirm("Delete this photo?")) return;
     await remove("photos", p.id);
-    if (tree.coverPhotoId === p.id) await put("trees", { ...tree, coverPhotoId: undefined });
+    if (tree.coverPhotoId === p.id) {
+      const next = photos.find((x) => x.id !== p.id);
+      await put("trees", { ...tree, coverPhotoId: next?.id });
+    }
     setLightbox(null);
   };
 
@@ -73,9 +78,21 @@ export function TreeDetail() {
       <Link href="/collection/" className="text-sm text-muted hover:text-ink">← Collection</Link>
 
       <div className="grid gap-6 md:grid-cols-5">
-        <button className="overflow-hidden rounded-xl border border-line md:col-span-2" onClick={() => cover && setLightbox(photos.indexOf(cover))}>
-          <PhotoImg blob={cover?.blob} alt={tree.cultivar} className="aspect-[4/3] w-full" />
-        </button>
+        <div className="relative md:col-span-2">
+          <button
+            className="block w-full overflow-hidden rounded-xl border border-line"
+            onClick={() => (cover ? setLightbox(photos.indexOf(cover)) : setPickingCover(true))}
+            aria-label={cover ? "View cover photo" : "Add a cover photo"}
+          >
+            <PhotoImg blob={cover?.blob} alt={tree.cultivar} className="aspect-[4/3] w-full" />
+          </button>
+          <button
+            onClick={() => setPickingCover(true)}
+            className="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1.5 text-sm font-medium text-ink shadow hover:bg-white"
+          >
+            📷 {cover ? "Change cover photo" : "Add cover photo"}
+          </button>
+        </div>
         <div className="md:col-span-3">
           <h1 className="font-serif text-3xl">&lsquo;{tree.cultivar}&rsquo;</h1>
           <p className="italic text-muted">{tree.species}{tree.nickname ? ` · ${tree.nickname}` : ""}</p>
@@ -103,6 +120,8 @@ export function TreeDetail() {
           </div>
         </div>
       </div>
+
+      {pickingCover && <CoverPicker tree={tree} photos={photos} onClose={() => setPickingCover(false)} />}
 
       {editing && (
         <Card>
@@ -152,8 +171,11 @@ export function TreeDetail() {
                   <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">{s} · {ps.length}</p>
                   <div className="grid grid-cols-2 gap-1.5">
                     {ps.map((p) => (
-                      <button key={p.id} onClick={() => setLightbox(photos.indexOf(p))} className="overflow-hidden rounded-md">
+                      <button key={p.id} onClick={() => setLightbox(photos.indexOf(p))} className="relative overflow-hidden rounded-md">
                         <PhotoImg blob={p.blob} alt={p.caption ?? s} className="aspect-square w-full transition hover:scale-105" />
+                        {p.id === cover?.id && (
+                          <span className="absolute left-1 top-1 rounded-full bg-maple px-1.5 py-0.5 text-[10px] font-medium text-white">★ Cover</span>
+                        )}
                       </button>
                     ))}
                     {ps.length === 0 && <div className="col-span-2 flex aspect-[2/1] items-center justify-center rounded-md border border-dashed border-line text-xs text-muted">No {s.toLowerCase()} photos</div>}
@@ -204,8 +226,10 @@ export function TreeDetail() {
           onClose={() => setLightbox(null)}
           actions={(p) => (
             <>
-              {tree.coverPhotoId !== p.id && (
-                <button className="rounded-md px-3 py-1.5 text-sm text-white/80 hover:bg-white/10" onClick={() => setCover(p)}>Set as cover</button>
+              {cover?.id === p.id ? (
+                <span className="px-3 py-1.5 text-sm text-white/60">★ Cover photo</span>
+              ) : (
+                <button className="rounded-md px-3 py-1.5 text-sm text-white/80 hover:bg-white/10" onClick={() => setCover(p)}>★ Set as cover</button>
               )}
               <button className="rounded-md px-3 py-1.5 text-sm text-red-300 hover:bg-white/10" onClick={() => deletePhoto(p)}>Delete</button>
             </>
