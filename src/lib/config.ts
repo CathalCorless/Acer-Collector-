@@ -8,7 +8,8 @@
 //           most others use "email")
 // Set them here, or as Vercel environment variables NEXT_PUBLIC_SIGNUP_URL
 // and NEXT_PUBLIC_SIGNUP_FIELD. While url is empty the sign-up form is hidden.
+// Currently connected to Kit form 10309334.
 export const SIGNUP = {
-  url: process.env.NEXT_PUBLIC_SIGNUP_URL ?? "",
-  field: process.env.NEXT_PUBLIC_SIGNUP_FIELD ?? "email",
+  url: process.env.NEXT_PUBLIC_SIGNUP_URL ?? "https://app.kit.com/forms/10309334/subscriptions",
+  field: process.env.NEXT_PUBLIC_SIGNUP_FIELD ?? "email_address",
 };
