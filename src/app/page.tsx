@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { InstallGuide } from "@/components/InstallGuide";
 import { PhotoImg } from "@/components/PhotoImg";
 import { ReminderList, treeLabel } from "@/components/ReminderList";
 import { SignupForm } from "@/components/SignupForm";
@@ -46,6 +47,8 @@ export default function Dashboard() {
           </Link>
         ))}
       </div>
+
+      <InstallGuide dismissible />
 
       <WeatherWidget />
 

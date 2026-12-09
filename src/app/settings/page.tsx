@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { InstallGuide } from "@/components/InstallGuide";
 import { LocationPicker } from "@/components/LocationPicker";
 import { SignupForm } from "@/components/SignupForm";
 import { Button, Card, PageHeader } from "@/components/ui";
@@ -44,6 +45,8 @@ export default function SettingsPage() {
   return (
     <div className="max-w-2xl space-y-6">
       <PageHeader title="Settings" />
+
+      <InstallGuide />
 
       <Card>
         <h2 className="font-serif text-xl">Weather location</h2>
