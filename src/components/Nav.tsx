@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useIsOwner } from "@/lib/owner";
 
 const LINKS = [
   { href: "/", label: "Dashboard" },
@@ -16,6 +17,8 @@ const LINKS = [
 
 export function Nav() {
   const pathname = usePathname();
+  const owner = useIsOwner();
+  const links = owner ? [...LINKS, { href: "/owner/", label: "📊 Owner" }] : LINKS;
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href) || (href === "/collection/" && pathname.startsWith("/tree"));
 
@@ -26,7 +29,7 @@ export function Nav() {
           <span aria-hidden>🍁</span> Acer Collector
         </Link>
         <nav className="-mx-1 flex gap-1 overflow-x-auto text-sm">
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
