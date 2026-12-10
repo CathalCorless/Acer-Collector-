@@ -60,7 +60,7 @@ export default function OwnerPage() {
           <span>
             <span className="block font-medium">Visitors</span>
             <span className="block text-xs text-muted">
-              {analyticsUrl === DEFAULT_ANALYTICS ? "Vercel → acer-collector → Analytics" : "Opens your Analytics page"}
+              Opens your Vercel Analytics
             </span>
           </span>
         </a>
@@ -74,7 +74,7 @@ export default function OwnerPage() {
       </div>
 
       <Card>
-        <h2 className="font-serif text-xl">Make Visitors a one-tap button</h2>
+        <h2 className="font-serif text-xl">Visitors button opens the wrong page?</h2>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
           <li>Tap <b>📊 Visitors</b> above and log in to Vercel.</li>
           <li>Tap your <b>acer-collector</b> project, then <b>Analytics</b>.</li>

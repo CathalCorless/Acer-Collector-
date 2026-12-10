@@ -20,10 +20,10 @@ export function Nav() {
   const pathname = usePathname();
   const owner = useIsOwner();
   const links = [
+    ...(owner ? [{ href: "/owner/", label: "📊 Owner" }] : []),
     ...LINKS.slice(0, -1),
     ...(accountsEnabled ? [{ href: "/friends/", label: "Friends" }] : []),
     ...LINKS.slice(-1),
-    ...(owner ? [{ href: "/owner/", label: "📊 Owner" }] : []),
   ];
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href) || (href === "/collection/" && pathname.startsWith("/tree"));

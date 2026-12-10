@@ -130,6 +130,9 @@ export default function SettingsPage() {
       )}
 
       <SignupForm />
+      <p className="pt-4 text-center text-xs text-muted">
+        <Link href="/owner/" className="hover:underline">App owner?</Link>
+      </p>
     </div>
   );
 }

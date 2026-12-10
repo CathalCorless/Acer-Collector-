@@ -10,6 +10,8 @@ import { Card, Empty, Loading, PageHeader } from "@/components/ui";
 import { SEASONAL_TIPS } from "@/lib/care";
 import { daysUntil, seasonFor, today } from "@/lib/dates";
 import { useHemisphere, useStore } from "@/lib/hooks";
+import { DEFAULT_ANALYTICS, LINK_KEY, isVercelLink, useIsOwner } from "@/lib/owner";
+import { useLocalFlag } from "@/lib/localFlag";
 
 export default function Dashboard() {
   const { items: trees, loading } = useStore("trees");
@@ -17,6 +19,8 @@ export default function Dashboard() {
   const { items: reminders } = useStore("reminders");
   const { items: wishlist } = useStore("wishlist");
   const hemisphere = useHemisphere();
+  const owner = useIsOwner();
+  const savedLink = useLocalFlag(LINK_KEY);
   const season = seasonFor(today(), hemisphere);
 
   if (loading) return <Loading />;
@@ -36,6 +40,22 @@ export default function Dashboard() {
   return (
     <div className="space-y-8">
       <PageHeader title="Your maples" subtitle={`It's ${season.toLowerCase()} in the ${hemisphere}ern hemisphere.`} />
+
+      {owner && (
+        <div className="flex flex-wrap gap-2">
+          <a
+            href={savedLink && isVercelLink(savedLink) ? savedLink : DEFAULT_ANALYTICS}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg bg-maple px-4 py-2.5 text-sm font-medium text-white hover:bg-maple-dark"
+          >
+            📊 See visitors
+          </a>
+          <Link href="/owner/" className="inline-flex items-center rounded-lg border border-line bg-card px-4 py-2.5 text-sm font-medium hover:bg-paper">
+            Owner dashboard
+          </Link>
+        </div>
+      )}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {stats.map((s) => (

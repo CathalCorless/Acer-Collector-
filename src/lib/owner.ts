@@ -7,7 +7,7 @@ export const OWNER_KEY = "acer-owner";
 export const SKIP_KEY = "acer-owner-skip-analytics";
 export const LINK_KEY = "acer-owner-analytics-link";
 
-export const DEFAULT_ANALYTICS = "https://vercel.com/dashboard";
+export const DEFAULT_ANALYTICS = "https://vercel.com/cathal-corless/acer-collector/analytics";
 export const KIT_SUBSCRIBERS = "https://app.kit.com/subscribers";
 
 export function useIsOwner() {
