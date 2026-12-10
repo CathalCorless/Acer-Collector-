@@ -38,6 +38,18 @@ export default function PrivacyPage() {
       </section>
 
       <section>
+        <h2 className="mb-1 font-serif text-lg">Accounts &amp; friends (optional)</h2>
+        <p>
+          You can use the app without an account. If you create one, your email address, a hashed password, your
+          username and optional display name are stored with our database provider, Supabase. Other signed-in users
+          can find you by username. If sharing is on, the basic details of your trees (cultivar, species, nickname,
+          how it&rsquo;s grown, height and year acquired) are uploaded so the friends you accept can see them. Prices,
+          notes, locations, care logs and photos are never uploaded. You can turn sharing off, or delete your account
+          and everything linked to it, any time from the Account page.
+        </p>
+      </section>
+
+      <section>
         <h2 className="mb-1 font-serif text-lg">Hosting</h2>
         <p>
           Like any website, our hosting provider may keep standard technical logs (such as IP addresses) to run and

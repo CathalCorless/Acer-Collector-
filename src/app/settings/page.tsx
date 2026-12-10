@@ -1,12 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { InstallGuide } from "@/components/InstallGuide";
 import { LocationPicker } from "@/components/LocationPicker";
 import { SignupForm } from "@/components/SignupForm";
 import { Button, Card, PageHeader } from "@/components/ui";
 import { exportBackup, importBackup } from "@/lib/backup";
 import { FEEDBACK_URL } from "@/lib/config";
+import { accountsEnabled } from "@/lib/supabase";
 import { today } from "@/lib/dates";
 import { setHemisphere, useHemisphere, useStore } from "@/lib/hooks";
 import { savePlace, setUnits, usePlace, useUnits } from "@/lib/weather";
@@ -47,6 +49,16 @@ export default function SettingsPage() {
       <PageHeader title="Settings" />
 
       <InstallGuide />
+
+      {accountsEnabled && (
+        <Card>
+          <h2 className="font-serif text-xl">Account &amp; friends</h2>
+          <p className="mt-1 mb-3 text-sm text-muted">Sign in to add friends and compare collections.</p>
+          <Link href="/account/" className="inline-flex rounded-lg border border-line bg-card px-3.5 py-2 text-sm font-medium hover:bg-paper">
+            Open account
+          </Link>
+        </Card>
+      )}
 
       <Card>
         <h2 className="font-serif text-xl">Weather location</h2>

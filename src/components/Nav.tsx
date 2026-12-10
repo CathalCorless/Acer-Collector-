@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useIsOwner } from "@/lib/owner";
+import { accountsEnabled } from "@/lib/supabase";
 
 const LINKS = [
   { href: "/", label: "Dashboard" },
@@ -18,7 +19,12 @@ const LINKS = [
 export function Nav() {
   const pathname = usePathname();
   const owner = useIsOwner();
-  const links = owner ? [...LINKS, { href: "/owner/", label: "📊 Owner" }] : LINKS;
+  const links = [
+    ...LINKS.slice(0, -1),
+    ...(accountsEnabled ? [{ href: "/friends/", label: "Friends" }] : []),
+    ...LINKS.slice(-1),
+    ...(owner ? [{ href: "/owner/", label: "📊 Owner" }] : []),
+  ];
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href) || (href === "/collection/" && pathname.startsWith("/tree"));
 

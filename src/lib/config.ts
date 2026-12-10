@@ -18,3 +18,14 @@ export const SIGNUP = {
 // (e.g. "mailto:you@example.com?subject=Acer%20Collector%20feedback")
 // or a form link (Tally, Google Forms…). Hidden while empty.
 export const FEEDBACK_URL = process.env.NEXT_PUBLIC_FEEDBACK_URL ?? "";
+
+// Accounts & friends (Supabase). Copy both from Supabase → Project Settings → API:
+//   url     – the Project URL (https://xxxx.supabase.co)
+//   anonKey – the "anon public" / publishable key. It is designed to be public:
+//             the database rules in supabase/schema.sql are what keep data safe.
+//             Never put the service_role / secret key here.
+// While either is empty, sign-in and Friends are hidden.
+export const SUPABASE = {
+  url: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
+  anonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
+};

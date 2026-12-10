@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Geist, Fraunces } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
+import { CloudSync } from "@/components/CloudSync";
 import { FEEDBACK_URL } from "@/lib/config";
 import "./globals.css";
 
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           )}
         </footer>
         <SiteAnalytics />
+        <CloudSync />
       </body>
     </html>
   );
