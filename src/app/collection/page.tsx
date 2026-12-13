@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { PhotoImg } from "@/components/PhotoImg";
+import { ShareDialog } from "@/components/ShareDialog";
 import { TreeForm } from "@/components/TreeForm";
 import { collectionValue } from "@/components/ValueCard";
 import { Badge, Button, Card, Empty, inputClass, Loading, PageHeader } from "@/components/ui";
@@ -16,6 +17,7 @@ export default function CollectionPage() {
   const { items: trees, loading } = useStore("trees");
   const { items: photos } = useStore("photos");
   const [adding, setAdding] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [q, setQ] = useState("");
   const [planting, setPlanting] = useState<Planting | "">("");
   const [sort, setSort] = useState<Sort>("name");
@@ -70,8 +72,17 @@ export default function CollectionPage() {
             )}
           </>
         }
-        action={!adding && <Button onClick={() => setAdding(true)}>+ Add tree</Button>}
+        action={
+          !adding && (
+            <span className="flex gap-2">
+              {trees.length > 0 && <Button variant="secondary" onClick={() => setSharing(true)}>📤 Share</Button>}
+              <Button onClick={() => setAdding(true)}>+ Add tree</Button>
+            </span>
+          )
+        }
       />
+
+      {sharing && <ShareDialog kind="collection" trees={trees} photos={photos} onClose={() => setSharing(false)} />}
 
       {adding && (
         <Card className="mb-6">

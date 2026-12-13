@@ -13,6 +13,7 @@ import { ReminderList } from "@/components/ReminderList";
 import { TreeForm } from "@/components/TreeForm";
 import { TreeWeatherAdvice } from "@/components/WeatherWidget";
 import { ValueCard } from "@/components/ValueCard";
+import { ShareDialog } from "@/components/ShareDialog";
 import { Badge, Button, Card, Empty, Loading } from "@/components/ui";
 import { findCultivar, SIZE_GUIDE } from "@/lib/cultivars";
 import { formatDate, SEASONS } from "@/lib/dates";
@@ -32,6 +33,7 @@ export function TreeDetail() {
   const [panel, setPanel] = useState<"" | "photo" | "care" | "reminder">("");
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [pickingCover, setPickingCover] = useState(false);
+  const [sharing, setSharing] = useState(false);
 
   const photos = useMemo(
     () =>
@@ -111,6 +113,7 @@ export function TreeDetail() {
             <Link href={`/problems/?tree=${tree.id}`} className="inline-flex items-center rounded-lg border border-line bg-card px-3.5 py-2 text-sm font-medium hover:bg-paper">
               🩺 Something wrong?
             </Link>
+            <Button variant="secondary" onClick={() => setSharing(true)}>📤 Share</Button>
             <Button
               variant="danger"
               onClick={async () => {
@@ -124,6 +127,8 @@ export function TreeDetail() {
           </div>
         </div>
       </div>
+
+      {sharing && <ShareDialog kind="tree" tree={tree} photo={cover} onClose={() => setSharing(false)} />}
 
       {pickingCover && <CoverPicker tree={tree} photos={photos} onClose={() => setPickingCover(false)} />}
 
