@@ -1,5 +1,3 @@
-"use client";
-
 import { findCultivar, type Cultivar, type Group } from "@/lib/cultivars";
 import { setLocalFlag, useLocalFlag } from "@/lib/localFlag";
 import type { Planting } from "@/lib/types";

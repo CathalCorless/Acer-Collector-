@@ -114,6 +114,15 @@ export function findCultivar(name: string): Cultivar | undefined {
   return CULTIVARS.find((c) => c.name.toLowerCase() === n);
 }
 
+/** URL-friendly name: "Mikawa-yatsubusa" → "mikawa-yatsubusa", "Emperor I" → "emperor-i". */
+export function cultivarSlug(name: string) {
+  return name.toLowerCase().replace(/['‘’"]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export function findBySlug(slug: string): Cultivar | undefined {
+  return CULTIVARS.find((c) => cultivarSlug(c.name) === slug);
+}
+
 export const GROUPS: Group[] = [
   "Palmatum (upright)",
   "Dissectum (lace-leaf)",

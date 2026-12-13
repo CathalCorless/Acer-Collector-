@@ -4,19 +4,14 @@ import { Geist, Fraunces } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { CloudSync } from "@/components/CloudSync";
+import { SITE_URL } from "@/lib/site";
 import { FEEDBACK_URL } from "@/lib/config";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const fraunces = Fraunces({ variable: "--font-serif-display", subsets: ["latin"] });
 
-// Absolute base for share-preview images. Vercel sets VERCEL_PROJECT_PRODUCTION_URL
-// at build time (your .vercel.app or custom domain); NEXT_PUBLIC_SITE_URL overrides it.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://acer-collector.vercel.app");
+const siteUrl = SITE_URL;
 
 const description =
   "Catalogue, care for and photograph your Japanese maple collection. Cultivar library, care reminders, weather advice for each tree and a seasonal photo gallery.";

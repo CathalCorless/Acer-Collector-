@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Badge, Button, Card, inputClass, PageHeader } from "@/components/ui";
 import { CULTIVARS, GROUPS, SIZE_GUIDE, type Cultivar, type Group, type Habit, type Size } from "@/lib/cultivars";
+import { cultivarPath } from "@/lib/cultivarGuide";
 import { newId, put } from "@/lib/db";
 import { useStore } from "@/lib/hooks";
 
@@ -70,7 +71,9 @@ export default function CultivarsPage() {
             <Card key={c.name} className="flex flex-col">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h2 className="font-serif text-lg">&lsquo;{c.name}&rsquo;</h2>
+                  <h2 className="font-serif text-lg">
+                    <Link href={cultivarPath(c)} className="hover:text-maple hover:underline">&lsquo;{c.name}&rsquo;</Link>
+                  </h2>
                   <p className="text-xs italic text-muted">{c.species}</p>
                 </div>
                 {has ? <Badge tone="green">In collection</Badge> : wants ? <Badge tone="amber">On wishlist</Badge> : null}
@@ -87,6 +90,7 @@ export default function CultivarsPage() {
                 {c.winter && (<><span className="text-muted">❄️ Winter</span><span>{c.winter}</span></>)}
               </div>
               <p className="mt-3 flex-1 text-sm text-muted">{c.notes}</p>
+              <Link href={cultivarPath(c)} className="mt-2 text-sm text-maple hover:underline">Care guide →</Link>
               {!has && !wants && (
                 <Button variant="secondary" className="mt-3 self-start text-xs" onClick={() => addToWishlist(c)}>
                   ♡ Add to wishlist
