@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/collection/", label: "Collection" },
   { href: "/cultivars/", label: "Cultivars" },
   { href: "/identify/", label: "Identify" },
+  { href: "/value/", label: "Value" },
   { href: "/care/", label: "Care" },
   { href: "/wishlist/", label: "Wishlist" },
   { href: "/gallery/", label: "Gallery" },

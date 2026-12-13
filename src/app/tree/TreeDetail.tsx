@@ -12,6 +12,7 @@ import { PhotoUploader } from "@/components/PhotoUploader";
 import { ReminderList } from "@/components/ReminderList";
 import { TreeForm } from "@/components/TreeForm";
 import { TreeWeatherAdvice } from "@/components/WeatherWidget";
+import { ValueCard } from "@/components/ValueCard";
 import { Badge, Button, Card, Empty, Loading } from "@/components/ui";
 import { findCultivar, SIZE_GUIDE } from "@/lib/cultivars";
 import { formatDate, SEASONS } from "@/lib/dates";
@@ -148,6 +149,8 @@ export function TreeDetail() {
       )}
 
       <TreeWeatherAdvice tree={tree} />
+
+      <ValueCard tree={tree} onEdit={() => { setEditing(true); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
 
       {/* Seasonal gallery */}
       <Card>

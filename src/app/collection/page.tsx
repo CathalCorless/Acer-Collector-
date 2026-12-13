@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { PhotoImg } from "@/components/PhotoImg";
 import { TreeForm } from "@/components/TreeForm";
+import { collectionValue } from "@/components/ValueCard";
 import { Badge, Button, Card, Empty, inputClass, Loading, PageHeader } from "@/components/ui";
 import { useStore } from "@/lib/hooks";
 import type { Planting } from "@/lib/types";
+import { range, useCurrency } from "@/lib/value";
 
 type Sort = "name" | "newest" | "acquired";
 
@@ -48,6 +50,8 @@ export default function CollectionPage() {
   }, [trees, q, planting, sort]);
 
   const totalSpent = trees.reduce((sum, t) => sum + (t.price ?? 0), 0);
+  const worth = collectionValue(trees);
+  const currency = useCurrency();
 
   if (loading) return <Loading />;
 
@@ -55,7 +59,17 @@ export default function CollectionPage() {
     <div>
       <PageHeader
         title="My collection"
-        subtitle={`${trees.length} tree${trees.length === 1 ? "" : "s"}${totalSpent ? ` · ${totalSpent.toLocaleString(undefined, { maximumFractionDigits: 2 })} spent` : ""}`}
+        subtitle={
+          <>
+            {`${trees.length} tree${trees.length === 1 ? "" : "s"}${totalSpent ? ` · ${totalSpent.toLocaleString(undefined, { maximumFractionDigits: 2 })} spent` : ""}`}
+            {worth.counted > 0 && (
+              <>
+                {" · "}
+                <Link href="/value/" className="text-maple hover:underline">worth ~{range(worth.retail, currency)}</Link>
+              </>
+            )}
+          </>
+        }
         action={!adding && <Button onClick={() => setAdding(true)}>+ Add tree</Button>}
       />
 
