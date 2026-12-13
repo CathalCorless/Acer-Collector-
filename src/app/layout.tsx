@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   title: "Acer Collector",
   description,
   applicationName: "Acer Collector",
+  // Google Search Console ownership check.
+  verification: { google: "rn6ngLexXpDDNKT6mP0PMvqfIalCMTaOKX35Isk4lHQ" },
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Acer Collector", statusBarStyle: "default" },
   openGraph: {
