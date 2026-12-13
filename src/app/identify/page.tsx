@@ -264,11 +264,13 @@ function Results({ answers, onRestart, onBack }: { answers: Answers; onRestart: 
   const { items: wishlist } = useStore("wishlist");
   const [adding, setAdding] = useState<string | null>(null);
   const [added, setAdded] = useState<Record<string, "tree" | "wish">>({});
+  const [showAll, setShowAll] = useState(false);
 
   const answered = [answers.leaf, answers.shape, answers.colour, answers.bark].filter(Boolean).length;
   const matches = rank(answers);
   const best = matches[0]?.score ?? 0;
-  const shown = matches.filter((m) => m.score >= Math.max(50, best - 25)).slice(0, 6);
+  const good = matches.filter((m) => m.score >= Math.max(50, best - 25));
+  const shown = showAll ? good.slice(0, 24) : good.slice(0, 6);
   const owned = new Set(trees.map((t) => t.cultivar.toLowerCase()));
   const wanted = new Set(wishlist.map((w) => w.cultivar.toLowerCase()));
 
@@ -326,6 +328,12 @@ function Results({ answers, onRestart, onBack }: { answers: Answers; onRestart: 
           }}
         />
       ))}
+
+      {!showAll && good.length > shown.length && (
+        <Button variant="secondary" className="w-full" onClick={() => setShowAll(true)}>
+          Show {Math.min(good.length, 24) - shown.length} more matches
+        </Button>
+      )}
 
       <Card>
         <h2 className="font-serif text-lg">Still not sure?</h2>

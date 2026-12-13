@@ -8,7 +8,7 @@ repeating reminders, track a wishlist, and build a photo record of each tree thr
 ## Features
 
 - **My collection**: log each tree with cultivar, species, how it's grown (container, in ground or bonsai), location, source, price, date acquired, height, graft status and notes. Search, filter and sort.
-- **Cultivar library**: about 50 popular *A. palmatum*, dissectum, dwarf, variegated, coloured-bark, *A. japonicum* and *A. shirasawanum* cultivars. Each has its habit, size class, colour by season and notes. Picking a cultivar in any form fills in the species for you.
+- **Cultivar library**: over 150 *A. palmatum*, dissectum, dwarf, variegated, coloured-bark, *A. japonicum* and *A. shirasawanum* cultivars. Each has its habit, size class, colour by season and notes. Picking a cultivar in any form fills in the species for you.
 - **Acer Finder (Identify)**: a short picture quiz (leaf shape, tree shape, leaf colour by season, young-stem colour) that ranks library cultivars as likely matches and explains why. It gives suggestions, not a certain ID, and links to adding a match to the collection or wishlist.
 - **Care log and reminders**: log watering, feeding, pruning, repotting, grafting and more. Set reminders that repeat every N days, for one tree or the whole collection. Marking a reminder done logs it and schedules the next one. Includes a seasonal guide.
 - **Wishlist**: cultivars you're hunting for, with priority, target price and where to find them. "Got it!" moves a wishlist item into your collection.

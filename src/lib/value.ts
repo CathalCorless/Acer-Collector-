@@ -36,6 +36,9 @@ const COMMON = new Set(["bloodgood", "atropurpureum", "garnet", "fireglow", "cri
 const SOUGHT = new Set([
   "osakazuki", "shishigashira", "seiryu", "ukigumo", "shirazz", "geisha gone wild", "higasayama", "mikawa-yatsubusa",
   "kotohime", "ryusen", "koto-no-ito", "aconitifolium", "vitifolium", "jordan", "autumn moon", "bihou", "arakawa", "shin-deshojo",
+  "corallinum", "red filigree lace", "kurenai-jishi", "goshiki-kotohime", "beni-schichihenge", "aka shigitatsu-sawa", "kasagi-yama",
+  "toyama-nishiki", "hana-matoi", "nishiki-gawa", "ibo-nishiki", "seiun-kaku", "kiyohime", "murasaki-kiyohime", "tsuchigumo",
+  "amber ghost", "purple ghost", "mapi-no-machihime", "ruby stars", "beni-hime", "beni-komachi", "kinshi", "hagoromo",
 ]);
 
 export interface ValueInput {
