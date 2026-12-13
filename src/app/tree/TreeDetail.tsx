@@ -108,6 +108,9 @@ export function TreeDetail() {
           {tree.notes && <p className="mt-4 whitespace-pre-wrap text-sm">{tree.notes}</p>}
           <div className="mt-5 flex flex-wrap gap-2">
             <Button variant="secondary" onClick={() => setEditing((v) => !v)}>{editing ? "Close editor" : "Edit details"}</Button>
+            <Link href={`/problems/?tree=${tree.id}`} className="inline-flex items-center rounded-lg border border-line bg-card px-3.5 py-2 text-sm font-medium hover:bg-paper">
+              🩺 Something wrong?
+            </Link>
             <Button
               variant="danger"
               onClick={async () => {
